@@ -1,0 +1,96 @@
+{
+    "version": 5,
+    "cmakeMinimumRequired": { "major": 3, "minor": 24 },    
+    "configurePresets":
+    [
+	{
+	    "name": "base",
+	    "hidden": true,
+	    "generator": "Ninja",
+	    "binaryDir": "${sourceDir}/build/${presetName}",
+	    "cacheVariables": {
+		"CMAKE_C_COMPILER": "clang",
+		"CMAKE_CXX_COMPILER": "clang++",
+		"CMAKE_CXX_CLANG_TIDY": "clang-tidy",
+		"CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+		"CMAKE_CXX_COMPILER_LAUNCHER": "ccache",
+		"WARNINGS_AS_ERRORS": "TRUE", 
+		"NIFTI_INSTALL_NO_DOCS": "TRUE" }
+	}, {
+	    "name": "macos",
+	    "hidden": true,
+	    "condition": {
+		"type": "equals",
+		"lhs": "${hostSystemName}",
+		"rhs": "Darwin" },
+	    "cacheVariables": {
+		"CMAKE_PREFIX_PATH": "/opt/homebrew/Cellar/libomp-latest",
+		"CMAKE_CXX_CLANG_TIDY": "/opt/homebrew/Cellar/llvm-latest/bin/clang-tidy",
+		"CMAKE_C_COMPILER": "/opt/homebrew/Cellar/llvm-latest/bin/clang",
+		"CMAKE_CXX_COMPILER": "/opt/homebrew/Cellar/llvm-latest/bin/clang++",
+		"CMAKE_CXX_COMPILER_LAUNCHER": "/opt/homebrew/Cellar/ccache-latest/bin/ccache",
+		"CMAKE_EXPORT_COMPILE_COMMANDS": "ON" }
+	}, {
+	    "name": "debug",
+	    "inherits": "base",
+	    "condition": {
+		"type": "notEquals",
+		"lhs": "${hostSystemName}",
+		"rhs": "Darwin" },
+	    "cacheVariables": {
+		"CMAKE_BUILD_TYPE": "Debug",
+		"DEBUG": "ON",
+		"RELEASE": "OFF" }
+	}, {
+	    "name": "debug-macos",
+	    "inherits": [ "base", "macos" ],
+	    "condition": {
+		"type": "equals",
+		"lhs": "${hostSystemName}",
+		"rhs": "Darwin" },
+	    "cacheVariables": {
+		"CMAKE_BUILD_TYPE": "Debug",
+		"DEBUG": "ON",
+		"RELEASE": "OFF" }
+	}, {
+	    "name": "release",
+	    "inherits": "base",
+	    "condition": {
+		"type": "notEquals",
+		"lhs": "${hostSystemName}",
+		"rhs": "Darwin" },
+	    "cacheVariables": {
+		"CMAKE_BUILD_TYPE": "Release",
+		"DEBUG": "OFF",
+		"RELEASE": "ON" }
+	}, {
+	    "name": "release-macos",
+	    "inherits": [ "base", "macos" ],
+	    "condition": {
+		"type": "equals",
+		"lhs": "${hostSystemName}",
+		"rhs": "Darwin" },
+	    "cacheVariables": {
+		"CMAKE_BUILD_TYPE": "Release",
+		"DEBUG": "OFF",
+		"RELEASE": "ON"	}
+	}
+	
+    ],
+    
+    "buildPresets":
+    [
+	{
+	    "name": "build-debug",
+	    "configurePreset": "debug"
+	}, {
+	    "name": "build-debug-macos",
+	    "configurePreset": "debug-macos"
+	}, {
+	    "name": "build-release",
+	    "configurePreset": "release"
+	}, {
+	    "name": "build-release-macos",
+	    "configurePreset": "release-macos" }
+    ]
+}
