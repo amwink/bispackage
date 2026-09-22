@@ -1,0 +1,6 @@
+{
+  "axis": 2,
+  "gzip": true,
+  "prefix": "/tmp/combis_fft",
+  "log_scale": false
+}

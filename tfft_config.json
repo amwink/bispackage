@@ -1,0 +1,5 @@
+{
+  "gzip": true,
+  "prefix": "/tmp/combis_tfft",
+  "log_scale": false
+}
